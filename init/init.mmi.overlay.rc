@@ -33,6 +33,11 @@ on fs
 
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules audio_snd_soc_aw882xx aw9610x
 
+on boot
+    # Sensors
+    chown system system /sys/class/touchscreen/primary/double_tap_enabled
+    chown system system /sys/class/touchscreen/primary/double_tap_pressed
+
 on charger
     insmod /vendor/lib/modules/cw2217b_fg_mmi.ko
     insmod /vendor/lib/modules/sm5602_fg_mmi.ko
